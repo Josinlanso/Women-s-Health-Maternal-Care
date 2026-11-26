@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cycle & Motherhood Companion</title>
+<style>
+:root{--bg:#f5f3f8;--panel:#fff;--ink:#251f30;--mute:#6a6277;--line:#ded8e8;--plum:#7a3b69;--teal:#2a7f78;--amber:#c98512;--soft:#ece7f3;--bad:#b3402a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17121f;--panel:#211a2d;--ink:#eee9f6;--mute:#a79fb8;--line:#372d49;--plum:#d58cc3;--teal:#58c4bb;--amber:#f0b84d;--soft:#2b2239;--bad:#ef8a73;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17121f;--panel:#211a2d;--ink:#eee9f6;--mute:#a79fb8;--line:#372d49;--plum:#d58cc3;--teal:#58c4bb;--amber:#f0b84d;--soft:#2b2239;--bad:#ef8a73;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:960px;margin:0 auto;padding:18px 16px 40px}
+h1{font:600 26px/1.2 Georgia,"Times New Roman",serif;margin:0 0 2px}.sub{color:var(--mute);margin:0 0 14px}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:16px}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 14px;white-space:nowrap;font:inherit;color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{border-color:var(--plum);font-weight:600}
+.panel{display:none}.panel.on{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.grid .card{margin-bottom:0}
+h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+input,select,textarea{width:100%}textarea{resize:vertical}
+button{cursor:pointer}button.p{background:var(--plum);color:var(--bg);border-color:var(--plum);font-weight:600}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bar button{flex:0 0 auto}
+.mute{color:var(--mute);font-size:14px}.warn{border-left:4px solid var(--bad);padding:8px 12px;background:var(--soft);border-radius:4px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border-radius:16px;padding:4px 12px;font-size:14px}.chips button[aria-pressed=true]{background:var(--plum);color:var(--bg);border-color:var(--plum)}
+#ring{width:100%;max-width:280px;display:block;margin:0 auto}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.kv{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}.kv b{font-weight:600}
+.bar2{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;margin:8px 0}.bar2>div{height:100%;background:var(--teal)}
+ul.ms{list-style:none;padding:0;margin:0}ul.ms li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+ul.ms li.done{color:var(--mute);text-decoration:line-through}ul.ms li.now{background:var(--soft);padding:8px;border-radius:6px;font-weight:600}
+.log{border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}.log button{float:right;padding:0 8px;color:var(--bad)}
+#chat{height:380px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg)}
+.m{max-width:85%;padding:8px 12px;border-radius:12px;margin:0 0 10px;white-space:pre-wrap}
+.m.u{background:var(--plum);color:var(--bg);margin-left:auto}.m.a{background:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<h1>Cycle & motherhood companion</h1>
+<p class="sub">Track your cycle, pregnancy, postpartum recovery and symptoms, and ask questions in one place.</p>
+<nav role="tablist" id="nav">
+ <button role="tab" aria-selected="true" data-p="cycle">Cycle & fertility</button>
+ <button role="tab" aria-selected="false" data-p="preg">Pregnancy</button>
+ <button role="tab" aria-selected="false" data-p="pp">Postpartum</button>
+ <button role="tab" aria-selected="false" data-p="sym">Symptoms</button>
+ <button role="tab" aria-selected="false" data-p="ai">Ask AI</button>
+</nav>
+
+<section class="panel on" id="cycle">
+ <div class="grid">
+  <div class="card"><h2>This cycle</h2><svg id="ring" viewBox="0 0 200 200" role="img" aria-label="Cycle ring"></svg>
+   <div class="legend"><span><i style="background:var(--plum)"></i>Period</span><span><i style="background:var(--teal)"></i>Fertile window</span><span><i style="background:var(--amber)"></i>Ovulation</span></div>
+   <div id="cyInfo" style="margin-top:12px"></div></div>
+  <div class="card"><h2>Log a period</h2>
+   <label for="pstart">First day of period</label><input type="date" id="pstart">
+   <div class="row"><div><label for="plen">Period length (days)</label><input type="number" id="plen" min="1" max="10" value="5"></div><div><label for="clen">Usual cycle length (days)</label><input type="number" id="clen" min="20" max="45" value="28"></div></div>
+   <div class="bar"><button class="p" id="addP">Save period</button></div>
+   <div id="pHist" style="margin-top:12px"></div>
+   <p class="mute">Predictions use your average cycle length once you have two or more logged periods. They are estimates, so don't rely on them as contraception.</p></div>
+ </div>
+</section>
+
+<section class="panel" id="preg">
+ <div class="grid">
+  <div class="card"><h2>Pregnancy details</h2>
+   <label for="pmode">I know my</label><select id="pmode"><option value="lmp">Last period start date</option><option value="due">Due date</option></select>
+   <label for="pdate">Date</label><input type="date" id="pdate">
+   <div class="bar"><button class="p" id="savePreg">Save</button><button id="clrPreg">Clear</button></div>
+   <div id="pregInfo" style="margin-top:12px"></div></div>
+  <div class="card"><h2>Milestones</h2><div id="pregMs"><p class="mute">Add a date to see your milestones.</p></div></div>
+ </div>
+ <p class="warn" style="margin-top:16px">Call your provider urgently for heavy bleeding, severe abdominal pain, fluid leaking, reduced baby movements, or a severe headache with vision changes. Milestones are typical timings; follow your own provider's schedule.</p>
+</section>
+
+<section class="panel" id="pp">
+ <div class="grid">
+  <div class="card"><h2>Delivery details</h2>
+   <label for="ddate">Delivery date</label><input type="date" id="ddate">
+   <label for="dtype">Type of delivery</label><select id="dtype"><option value="vaginal">Vaginal</option><option value="csection">C-section</option></select>
+   <div class="bar"><button class="p" id="savePP">Save</button><button id="clrPP">Clear</button></div>
+   <div id="ppInfo" style="margin-top:12px"></div></div>
+  <div class="card"><h2>Recovery checklist</h2><div id="ppList"><p class="mute">Add your delivery date to see a checklist.</p></div></div>
+ </div>
+ <p class="warn" style="margin-top:16px">Get urgent care for soaking a pad in an hour, fever, severe headache, chest pain, trouble breathing, a painful swollen calf, or a wound that opens or leaks pus. If you feel hopeless or think about harming yourself or your baby, call your local emergency number right away.</p>
+</section>
+
+<section class="panel" id="sym">
+ <div class="grid">
+  <div class="card"><h2>Log symptoms</h2>
+   <label for="sdate">Date</label><input type="date" id="sdate">
+   <label>Symptoms</label><div class="chips" id="chips"></div>
+   <div class="row"><div><label for="flow">Flow</label><select id="flow"><option>None</option><option>Spotting</option><option>Light</option><option>Medium</option><option>Heavy</option></select></div>
+   <div><label for="mood">Mood (1 low – 5 high)</label><input type="number" id="mood" min="1" max="5" value="3"></div>
+   <div><label for="temp">Temp (°C, optional)</label><input type="number" id="temp" step="0.01" min="34" max="40"></div></div>
+   <label for="snote">Notes</label><textarea id="snote" rows="2"></textarea>
+   <div class="bar"><button class="p" id="addS">Save entry</button></div></div>
+  <div class="card"><h2>Patterns and recent entries</h2><div id="symOut"><p class="mute">No entries yet.</p></div></div>
+ </div>
+</section>
+
+<section class="panel" id="ai">
+ <div class="card"><h2>Ask a question</h2>
+  <div id="chat" aria-live="polite"><div class="m a">Hi! Ask me about cycles, fertility, pregnancy, postpartum recovery or symptoms. I give general information, not a diagnosis.</div></div>
+  <div class="chips" style="margin-top:10px" id="sugg"></div>
+  <label for="q">Your question</label><textarea id="q" rows="2" placeholder="Type your question…"></textarea>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ctx" style="width:auto">Let the assistant see my logged cycle, pregnancy, postpartum and recent symptoms for more relevant answers</label>
+  <div class="bar"><button class="p" id="send">Send</button><button id="newchat">New chat</button></div>
+  <p class="mute" id="aiNote">This assistant can't diagnose or replace a clinician. For emergencies, contact local emergency services.</p></div>
+</section>
+<p class="mute">Your entries are stored only in this browser on this device. Clearing browser data will delete them.</p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let D={periods:[],clen:28,plen:5,preg:null,pp:null,checks:{},logs:[]};
+try{Object.assign(D,JSON.parse(localStorage.getItem("wh-data")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("wh-data",JSON.stringify(D))}catch(e){}};
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const diff=(a,b)=>Math.round((a-b)/864e5);
+const show=d=>d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+const kv=(k,v)=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`;
+
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p));
+});
+
+/* ---------- cycle ---------- */
+function avgCycle(){
+  const p=D.periods.slice().sort().slice(-7);
+  if(p.length<2)return D.clen;
+  const gaps=[];for(let i=1;i<p.length;i++)gaps.push(diff(pd(p[i]),pd(p[i-1])));
+  const ok=gaps.filter(g=>g>=18&&g<=60);
+  return ok.length?Math.round(ok.reduce((a,b)=>a+b,0)/ok.length):D.clen;
+}
+function cycleInfo(){
+  const ps=D.periods.slice().sort();if(!ps.length)return null;
+  const L=avgCycle(),last=pd(ps[ps.length-1]),day=diff(today(),last)+1,o=Math.max(D.plen+1,L-14);
+  return{L,last,day,o,next:add(last,L),ovu:add(last,o-1),fs:add(last,o-6),fe:add(last,o)};
+}
+function phase(c){const d=c.day;if(d>c.L)return"Period may be late";if(d<=D.plen)return"Menstrual phase";if(d===c.o)return"Ovulation day (estimated)";if(d>=c.o-5&&d<=c.o+1)return"Fertile window";return d<c.o?"Follicular phase":"Luteal phase"}
+function drawRing(){
+  const c=cycleInfo(),L=c?c.L:D.clen;let s="";
+  for(let i=1;i<=L;i++){
+    const a0=(i-1)/L*2*Math.PI-Math.PI/2,a1=i/L*2*Math.PI-Math.PI/2-.04,r=80,o=Math.max(D.plen+1,L-14);
+    let col="var(--line)";if(i<=D.plen)col="var(--plum)";else if(i===o)col="var(--amber)";else if(i>=o-5&&i<=o+1)col="var(--teal)";
+    s+=`<path d="M${100+r*Math.cos(a0)} ${100+r*Math.sin(a0)}A${r} ${r} 0 0 1 ${100+r*Math.cos(a1)} ${100+r*Math.sin(a1)}" fill="none" stroke="${col}" stroke-width="14"/>`;
+  }
+  if(c&&c.day>=1&&c.day<=L){const a=(c.day-.5)/L*2*Math.PI-Math.PI/2;s+=`<circle cx="${100+80*Math.cos(a)}" cy="${100+80*Math.sin(a)}" r="9" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>`}
+  s+=c?`<text x="100" y="98" text-anchor="middle" font-size="28" font-family="Georgia,serif" fill="var(--ink)">Day ${c.day}</text><text x="100" y="120" text-anchor="middle" font-size="11" fill="var(--mute)">of about ${L}</text>`:`<text x="100" y="104" text-anchor="middle" font-size="12" fill="var(--mute)">Log a period to begin</text>`;
+  $("ring").innerHTML=s;
+  $("cyInfo").innerHTML=c?kv("Phase today",phase(c))+kv("Next period (est.)",show(c.next))+kv("Fertile window (est.)",show(c.fs)+" – "+show(c.fe))+kv("Ovulation (est.)",show(c.ovu))+kv("Average cycle",c.L+" days"):"";
+  const ps=D.periods.slice().sort().reverse();
+  $("pHist").innerHTML=ps.length?"<h2>Logged periods</h2>"+ps.map(p=>`<div class="log"><button data-d="${p}" aria-label="Delete period">×</button>${show(pd(p))}</div>`).join(""):"";
+  $("pHist").querySelectorAll("button").forEach(b=>b.onclick=()=>{D.periods=D.periods.filter(x=>x!==b.dataset.d);save();drawRing()});
+}
+$("addP").onclick=()=>{
+  const v=$("pstart").value;if(!v){$("pstart").focus();return}
+  D.plen=Math.min(10,Math.max(1,+$("plen").value||5));D.clen=Math.min(45,Math.max(20,+$("clen").value||28));
+  if(!D.periods.includes(v))D.periods.push(v);save();drawRing()
+};
+
+/* ---------- pregnancy ---------- */
+const MS=[[4,"Take a pregnancy test and book your first appointment"],[8,"Booking visit and first blood tests"],[12,"Dating or first-trimester screening scan window (weeks 11–14)"],[16,"Routine checkup; talk about second-trimester screening"],[20,"Anatomy scan window (weeks 18–22)"],[24,"Glucose screening window (weeks 24–28)"],[28,"Third trimester begins; ask about recommended vaccines and blood group checks"],[32,"Growth check and birth plan discussion"],[36,"Group B strep test (weeks 35–37); pack your hospital bag"],[38,"Learn the signs of labour and when to call"],[40,"Due week; ask your provider about plans if you go past your date"]];
+const SIZE={4:"a poppy seed",8:"a raspberry",12:"a lime",16:"an avocado",20:"a banana",24:"an ear of corn",28:"an eggplant",32:"a squash",36:"a head of romaine lettuce",40:"a small pumpkin"};
+function pregCalc(){
+  if(!D.preg)return null;
+  const lmp=D.preg.mode==="lmp"?pd(D.preg.date):add(pd(D.preg.date),-280),n=diff(today(),lmp);
+  return{lmp,due:add(lmp,280),n,w:Math.floor(n/7),d:n%7};
+}
+function drawPreg(){
+  const p=pregCalc();
+  if(!p){$("pregInfo").innerHTML="";$("pregMs").innerHTML='<p class="mute">Add a date to see your milestones.</p>';return}
+  if(p.n<0||p.n>300){$("pregInfo").innerHTML='<p class="mute">That date puts you outside a typical pregnancy range. Check the date you entered.</p>';$("pregMs").innerHTML="";return}
+  const tri=p.w<14?"First":p.w<28?"Second":"Third",pct=Math.min(100,Math.round(p.n/280*100));
+  const key=Object.keys(SIZE).map(Number).filter(k=>k<=p.w).pop();
+  $("pregInfo").innerHTML=kv("Gestation",p.w+" weeks "+p.d+" days")+kv("Trimester",tri)+kv("Estimated due date",show(p.due))+kv("Days to go",Math.max(0,280-p.n))+`<div class="bar2" role="img" aria-label="${pct}% through pregnancy"><div style="width:${pct}%"></div></div>`+(key?`<p class="mute">Around week ${key}, babies are roughly the size of ${SIZE[key]} (approximate).</p>`:"");
+  const nxt=MS.find(m=>m[0]>=p.w);
+  $("pregMs").innerHTML='<ul class="ms">'+MS.map(m=>`<li class="${m[0]<p.w?"done":m===nxt?"now":""}">Week ${m[0]}: ${m[1]}</li>`).join("")+"</ul>";
+}
+$("savePreg").onclick=()=>{const v=$("pdate").value;if(!v){$("pdate").focus();return}D.preg={mode:$("pmode").value,date:v};save();drawPreg()};
+$("clrPreg").onclick=()=>{D.preg=null;$("pdate").value="";save();drawPreg()};
+
+/* ---------- postpartum ---------- */
+const PP=[["Rest when the baby rests and accept help with meals and chores",0],["Drink water and eat regular meals, more if breastfeeding",0],["Use pain relief only as your provider advises",0],["Keep the perineal area or C-section wound clean and dry; watch for redness, swelling or discharge",0],["Gentle short walks as comfortable",1],["Start gentle pelvic floor exercises if cleared by your provider",1],["Note your mood daily and tell someone if low mood lasts beyond two weeks",1],["Talk about contraception and your return to sex",2],["Attend your postpartum checkup (often around 6 weeks)",4],["Ask about returning to exercise and any lingering pain, leaking or bleeding",6]];
+function drawPP(){
+  if(!D.pp){$("ppInfo").innerHTML="";$("ppList").innerHTML='<p class="mute">Add your delivery date to see a checklist.</p>';return}
+  const n=diff(today(),pd(D.pp.date));
+  if(n<0){$("ppInfo").innerHTML='<p class="mute">That date is in the future. Check the date you entered.</p>';return}
+  const w=Math.floor(n/7),cs=D.pp.type==="csection";
+  $("ppInfo").innerHTML=kv("Time since delivery",w+" weeks "+n%7+" days")+kv("Delivery",cs?"C-section":"Vaginal")+`<p class="mute">${w<1?"The first week is for rest and healing. Bleeding and soreness are common.":w<6?"Recovery is gradual. Expect tiredness and changing bleeding. Keep your checkup booked.":"Many people feel steadier by now, but recovery varies. Keep asking about anything that worries you."}${cs?" With a C-section, avoid heavy lifting until your provider says it is safe.":""}</p>`;
+  const items=PP.filter(i=>i[1]<=w+1);
+  $("ppList").innerHTML=items.map((i,k)=>`<label style="display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:15px;margin:6px 0"><input type="checkbox" style="width:auto;margin-top:5px" data-k="${i[0].slice(0,24)}" ${D.checks[i[0].slice(0,24)]?"checked":""}>${i[0]}</label>`).join("");
+  $("ppList").querySelectorAll("input").forEach(c=>c.onchange=()=>{D.checks[c.dataset.k]=c.checked;save()});
+}
+$("savePP").onclick=()=>{const v=$("ddate").value;if(!v){$("ddate").focus();return}D.pp={date:v,type:$("dtype").value};save();drawPP()};
+$("clrPP").onclick=()=>{D.pp=null;$("ddate").value="";save();drawPP()};
+
+/* ---------- symptoms ---------- */
+const SYM=["Cramps","Headache","Bloating","Fatigue","Nausea","Mood swings","Tender breasts","Back pain","Acne","Poor sleep","Spotting","Cravings","Anxiety","Hot flushes"];
+const picked=new Set();
+$("chips").innerHTML=SYM.map(s=>`<button type="button" aria-pressed="false">${s}</button>`).join("");
+$("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.textContent;picked.has(k)?picked.delete(k):picked.add(k);b.setAttribute("aria-pressed",picked.has(k))});
+$("addS").onclick=()=>{
+  const d=$("sdate").value;if(!d){$("sdate").focus();return}
+  D.logs.push({id:Date.now(),d,s:[...picked],flow:$("flow").value,mood:+$("mood").value||3,temp:$("temp").value,note:$("snote").value.trim()});
+  save();picked.clear();$("chips").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));$("snote").value="";drawSym()
+};
+function drawSym(){
+  if(!D.logs.length){$("symOut").innerHTML='<p class="mute">No entries yet.</p>';return}
+  const cnt={};D.logs.forEach(l=>l.s.forEach(x=>cnt[x]=(cnt[x]||0)+1));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const avg=(D.logs.reduce((a,l)=>a+l.mood,0)/D.logs.length).toFixed(1);
+  let h=kv("Entries",D.logs.length)+kv("Average mood",avg+" / 5")+(top.length?kv("Most logged",top.map(t=>t[0]+" ("+t[1]+")").join(", ")):"");
+  h+=D.logs.slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,8).map(l=>`<div class="log"><button data-id="${l.id}" aria-label="Delete entry">×</button><b>${show(pd(l.d))}</b> · flow ${esc(l.flow.toLowerCase())}, mood ${l.mood}${l.temp?", "+esc(l.temp)+"°C":""}<br>${l.s.length?esc(l.s.join(", ")):"No symptoms"}${l.note?"<br><span class='mute'>"+esc(l.note)+"</span>":""}</div>`).join("");
+  $("symOut").innerHTML=h;
+  $("symOut").querySelectorAll("button").forEach(b=>b.onclick=()=>{D.logs=D.logs.filter(l=>l.id!=b.dataset.id);save();drawSym()});
+}
+
+/* ---------- AI chat ---------- */
+const SUG=["Is my cycle length normal?","What can I eat in the first trimester?","How long does postpartum bleeding last?","Why am I so tired before my period?"];
+$("sugg").innerHTML=SUG.map(s=>`<button type="button">${s}</button>`).join("");
+$("sugg").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("q").value=b.textContent;$("send").click()});
+const SYS=`You are a warm, clear health information assistant inside a women's health app covering menstrual cycles, fertility, pregnancy, postpartum recovery and symptoms. Give general educational information in plain language, in short paragraphs (under 180 words unless asked for more). You are not a doctor: never diagnose, never give medication doses, and say when a clinician should be seen. Always flag urgent warning signs when relevant (heavy bleeding, severe pain, fever, chest pain, trouble breathing, severe headache with vision changes, reduced fetal movement, thoughts of self-harm) and tell the person to seek urgent care or call local emergency services. If someone may be in crisis, respond with care and urge them to contact emergency services or a trusted person now. Remind users that cycle predictions are estimates and not contraception. Be inclusive and non-judgmental. Ask at most one clarifying question.`;
+let hist=[],busy=false;
+function context(){
+  if(!$("ctx").checked)return"";
+  const p=[],c=cycleInfo(),g=pregCalc();
+  if(c)p.push(`Cycle: average ${c.L} days, today is cycle day ${c.day} (${phase(c)})`);
+  if(g&&g.n>=0&&g.n<=300)p.push(`Pregnant: ${g.w} weeks ${g.d} days`);
+  if(D.pp){const n=diff(today(),pd(D.pp.date));if(n>=0)p.push(`Postpartum: ${Math.floor(n/7)} weeks since a ${D.pp.type==="csection"?"C-section":"vaginal"} delivery`)}
+  const rec=D.logs.filter(l=>diff(today(),pd(l.d))<=14&&l.s.length).map(l=>l.s.join("/"));
+  if(rec.length)p.push("Symptoms logged in the last 14 days: "+[...new Set(rec.join("/").split("/"))].join(", "));
+  return p.length?"\nUser's logged data (only use if relevant):\n- "+p.join("\n- "):"";
+}
+function bubble(t,cls){const m=document.createElement("div");m.className="m "+cls;m.textContent=t;$("chat").append(m);$("chat").scrollTop=$("chat").scrollHeight;return m}
+$("send").onclick=async()=>{
+  const q=$("q").value.trim();if(!q||busy)return;
+  let sample=null;try{sample=window.claude&&await claude.use("sample")}catch(e){}
+  if(!sample){bubble("The AI assistant is not available in this view. Open the published page while signed in to claude.ai.","a");return}
+  bubble(q,"u");$("q").value="";hist.push({role:"user",content:q});
+  const msgs=hist.slice(-8);while(msgs.length&&msgs[0].role!=="user")msgs.shift();
+  msgs[0]={role:"user",content:SYS+context()+"\n\nConversation follows. Reply to the latest user message.\n\n"+msgs[0].content};
+  const out=bubble("Thinking…","a");busy=true;$("send").disabled=true;
+  try{
+    const r=await sample(msgs,{cache:false,onText:({text})=>{out.textContent=text;$("chat").scrollTop=$("chat").scrollHeight}});
+    out.textContent=r.text;hist.push({role:"assistant",content:r.text});
+  }catch(e){
+    hist.pop();out.textContent=e&&e.code==="not_granted"?"Permission to use the assistant was declined. Allow it and send again.":e&&e.code==="rate_limited"?"Too many requests. Please wait a moment and try again.":"Sorry, I couldn't answer that. Please try again.";
+  }
+  busy=false;$("send").disabled=false;
+};
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("send").click()}});
+$("newchat").onclick=()=>{hist=[];$("chat").innerHTML='<div class="m a">New chat started. What would you like to know?</div>'};
+
+/* init */
+const t=fmt(today());$("sdate").value=t;$("plen").value=D.plen;$("clen").value=D.clen;
+if(D.preg){$("pmode").value=D.preg.mode;$("pdate").value=D.preg.date}
+if(D.pp){$("ddate").value=D.pp.date;$("dtype").value=D.pp.type}
+drawRing();drawPreg();drawPP();drawSym();
+</script>
+</body>
+</html>
